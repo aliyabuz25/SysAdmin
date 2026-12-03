@@ -1,4 +1,4 @@
-# SSysAdmin
+# SysAdmin
 
 A self-hosted, security-hardened CMS and admin panel built with React, TypeScript, Express, and SQLite. Drop it into any web project in one command.
 

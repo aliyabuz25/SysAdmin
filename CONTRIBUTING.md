@@ -1,4 +1,4 @@
-# Contributing to SSysAdmin
+# Contributing to SysAdmin
 
 Contributions, bug reports, and feature ideas are welcome.
 
@@ -6,4 +6,4 @@ Contributions, bug reports, and feature ideas are welcome.
 2. Keep changes focused and run `npm run build` before opening a pull request.
 3. Open a Pull Request describing what changed and why.
 
-For questions or ideas, start a thread in [Discussions](https://github.com/aliyabuz25/SSysAdmin/discussions).
+For questions or ideas, start a thread in [Discussions](https://github.com/aliyabuz25/SysAdmin/discussions).

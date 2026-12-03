@@ -1,6 +1,6 @@
-# OctoAdmin
+# SSysAdmin
 
-A self-hosted, security-hardened CMS and admin panel built with React, TypeScript, Express, and SQLite. Designed to drop into any web project with minimal configuration.
+A self-hosted, security-hardened CMS and admin panel built with React, TypeScript, Express, and SQLite. Drop it into any web project in one command.
 
 ## Overview
 

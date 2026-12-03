@@ -1,7 +1,7 @@
 {
-  "name": "octoadmin-v5",
+  "name": "ssysadmin",
   "version": "5.0.0",
-  "description": "OctoAdmin V5 — Universal CMS & Admin Panel (Helmet, Brute-Force, XSS, SQLi WAF, SQLite, Multi-Language)",
+  "description": "SSysAdmin — Self-hosted, agent-native Headless CMS & Admin Dashboard (React, TypeScript, Express, SQLite)",
   "description": "Enterprise-grade universal headless admin engine with TypeScript & Node.js",
   "main": "dist/server.js",
   "type": "module",

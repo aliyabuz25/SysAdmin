@@ -51,6 +51,13 @@ docker run -p 4320:4320 -v $(pwd)/data:/app/data octoadmin
 └── package.json
 ```
 
+## Documentation
+
+- [Quick Start & Deployment](./docs/Quick-Start.md)
+- [AI Integration Guide](./docs/AI_INTEGRATION_GUIDE.md)
+- [Security Architecture](./docs/Security.md)
+- [API Reference](./docs/API-Reference.md)
+
 ## License
 
 [MIT](./LICENSE)

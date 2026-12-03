@@ -2,15 +2,6 @@ import type { Express, Request, Response, NextFunction } from 'express';
 import helmet from 'helmet';
 import xss from 'xss';
 
-/**
- * OctoAdmin V5 — Modular Security Layer
- * Includes:
- *  - Helmet HTTP Security Headers (with X-Powered-By disabled)
- *  - Recursive XSS Sanitizer for incoming JSON bodies
- *  - SQL Injection WAF Guard for public endpoints
- *  - Login Brute-Force Protection (5 attempts / 15 min lockout + progressive delay)
- */
-
 interface BruteForceEntry {
   count: number;
   firstAttemptAt: number;
@@ -119,8 +110,8 @@ export function applySecurityMiddleware(
     if (!isAuthRichTextWrite) {
       if (hasSqlInjection(req.query) || hasSqlInjection(req.body)) {
         const ip = getClientIp(req);
-        options?.onBlock?.(ip, req.path, 'SQL Injection attempt blocked');
-        return res.status(400).json({ success: false, error: 'Blocked unsafe request' });
+        options?.onBlock?.(ip, req.path, 'SQLi blocked');
+        return res.status(400).json({ success: false, error: 'Invalid request' });
       }
       if (req.body && typeof req.body === 'object') {
         req.body = sanitizeValue(req.body);

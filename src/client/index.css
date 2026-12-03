@@ -1,0 +1,441 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "SF Pro", -apple-system-body, system-ui, sans-serif;
+  --theme-transition: background-color 0.15s ease, border-color 0.15s ease, color 0.12s ease;
+
+  /* Default theme: Titanium Studio (zinc) */
+  --theme-bg: #f8fafc;
+  --theme-surface: #ffffff;
+  --theme-surface-subtle: #f1f5f9;
+  --theme-accent: #0f172a;
+  --theme-accent-glow: rgba(15, 23, 42, 0.15);
+  --theme-border: #e2e8f0;
+  --theme-text: #0f172a;
+  --theme-text-muted: #64748b;
+  --theme-badge-bg: #f1f5f9;
+  --theme-badge-text: #334155;
+}
+
+/* Global Strict SF Pro Font for textual elements */
+html, body, button, input, select, textarea {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.012em;
+}
+
+/* =========================================================
+   Font Awesome Icon Protection
+   Prevent global fonts from overriding FontAwesome glyphs
+   ========================================================= */
+.fa,
+.fas,
+.far,
+.fal,
+.fad,
+.fab,
+.fa-solid,
+.fa-regular,
+.fa-light,
+.fa-thin,
+.fa-duotone,
+.fa-brands,
+[class*="fa-"],
+[class*="fa-"]::before,
+[class*="fa-"]::after,
+i[class*="fa-"],
+i[class*="fa-"]::before {
+  font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands", "FontAwesome" !important;
+  font-style: normal !important;
+  font-variant: normal !important;
+  text-rendering: auto !important;
+  line-height: 1 !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+.fa-solid,
+.fa-solid::before,
+.fas,
+.fas::before,
+[class*="fa-solid"],
+[class*="fa-solid"]::before {
+  font-family: "Font Awesome 6 Free" !important;
+  font-weight: 900 !important;
+}
+
+.fa-regular,
+.fa-regular::before,
+.far,
+.far::before,
+[class*="fa-regular"],
+[class*="fa-regular"]::before {
+  font-family: "Font Awesome 6 Free" !important;
+  font-weight: 400 !important;
+}
+
+.fa-brands,
+.fa-brands::before,
+.fab,
+.fab::before,
+[class*="fa-brands"],
+[class*="fa-brands"]::before {
+  font-family: "Font Awesome 6 Brands" !important;
+  font-weight: 400 !important;
+}
+
+/* Global Flat & Köşeli (Sharp Edges - No Rounding) */
+*, ::before, ::after {
+  border-radius: 0 !important;
+}
+
+/* Circle PFP & Online Indicator Exemption for Circular Avatar */
+.circle-pfp,
+.circle-pfp *,
+[data-circle="true"],
+[data-circle="true"] * {
+  border-radius: 50% !important;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: var(--theme-transition);
+}
+
+/* =========================================================
+   THEME PALETTE DEFINITIONS (Data-theme attributes)
+   ========================================================= */
+
+/* 1. Titanium Studio (Zinc / Apple Pro Flat) */
+[data-theme="zinc"] {
+  --theme-bg: #f8fafc;
+  --theme-surface: #ffffff;
+  --theme-surface-subtle: #f1f5f9;
+  --theme-accent: #0f172a;
+  --theme-accent-glow: rgba(15, 23, 42, 0.15);
+  --theme-border: #e2e8f0;
+  --theme-text: #0f172a;
+  --theme-text-muted: #64748b;
+  --theme-badge-bg: #f1f5f9;
+  --theme-badge-text: #334155;
+}
+
+/* 2. Midnight OLED (True Dark Flat) */
+[data-theme="obsidian"] {
+  --theme-bg: #05070c;
+  --theme-surface: #0d111a;
+  --theme-surface-subtle: #151b27;
+  --theme-accent: #6366f1;
+  --theme-accent-glow: rgba(99, 102, 241, 0.3);
+  --theme-border: #1c2436;
+  --theme-text: #f8fafc;
+  --theme-text-muted: #94a3b8;
+  --theme-badge-bg: #1e2638;
+  --theme-badge-text: #a5b4fc;
+}
+
+/* 3. Nordic Glacier (Arctic Blue & Ice Slate Flat) */
+[data-theme="nordic"] {
+  --theme-bg: #f0f5fa;
+  --theme-surface: #ffffff;
+  --theme-surface-subtle: #e2edf7;
+  --theme-accent: #0284c7;
+  --theme-accent-glow: rgba(2, 132, 199, 0.2);
+  --theme-border: #cbdceb;
+  --theme-text: #0f172a;
+  --theme-text-muted: #475569;
+  --theme-badge-bg: #e0f2fe;
+  --theme-badge-text: #0369a1;
+}
+
+/* 4. Emerald Sovereign (British Green Flat) */
+[data-theme="emerald"] {
+  --theme-bg: #f0f7f3;
+  --theme-surface: #ffffff;
+  --theme-surface-subtle: #e1efe7;
+  --theme-accent: #059669;
+  --theme-accent-glow: rgba(5, 150, 105, 0.2);
+  --theme-border: #c8dfd3;
+  --theme-text: #064e3b;
+  --theme-text-muted: #2d6a4f;
+  --theme-badge-bg: #ecfdf5;
+  --theme-badge-text: #047857;
+}
+
+/* 5. Tokyo Cyberpunk (Neon Violet Dark Flat) */
+[data-theme="cyber"] {
+  --theme-bg: #080614;
+  --theme-surface: #120d26;
+  --theme-surface-subtle: #1d153d;
+  --theme-accent: #a855f7;
+  --theme-accent-glow: rgba(168, 85, 247, 0.35);
+  --theme-border: #2c1f54;
+  --theme-text: #faf5ff;
+  --theme-text-muted: #c084fc;
+  --theme-badge-bg: #2a174f;
+  --theme-badge-text: #e9d5ff;
+}
+
+/* 6. Warm Amber (Sunset Champagne & Titanium Flat) */
+[data-theme="amber"] {
+  --theme-bg: #fcf8f5;
+  --theme-surface: #ffffff;
+  --theme-surface-subtle: #f5ebe1;
+  --theme-accent: #d97706;
+  --theme-accent-glow: rgba(217, 119, 6, 0.2);
+  --theme-border: #e8dbce;
+  --theme-text: #292524;
+  --theme-text-muted: #78716c;
+  --theme-badge-bg: #fef3c7;
+  --theme-badge-text: #b45309;
+}
+
+/* 7. Crimson Dynasty (Velvet Ruby Dark Flat) */
+[data-theme="crimson"] {
+  --theme-bg: #0e080b;
+  --theme-surface: #1a0f15;
+  --theme-surface-subtle: #2a1622;
+  --theme-accent: #f43f5e;
+  --theme-accent-glow: rgba(244, 63, 94, 0.35);
+  --theme-border: #381c2b;
+  --theme-text: #fff1f2;
+  --theme-text-muted: #fda4af;
+  --theme-badge-bg: #36111f;
+  --theme-badge-text: #fecdd3;
+}
+
+/* 8. Abyssal Ocean (Deep Marine Dark Flat) */
+[data-theme="ocean"] {
+  --theme-bg: #050c14;
+  --theme-surface: #0a1624;
+  --theme-surface-subtle: #112236;
+  --theme-accent: #06b6d4;
+  --theme-accent-glow: rgba(6, 182, 212, 0.35);
+  --theme-border: #172f4a;
+  --theme-text: #ecfeff;
+  --theme-text-muted: #67e8f9;
+  --theme-badge-bg: #0e2b40;
+  --theme-badge-text: #a5f3fc;
+}
+
+/* =========================================================
+   UNIVERSAL THEME CLASS MAPPINGS (All views & components)
+   ========================================================= */
+
+/* 1. Main Canvas & Structural Backgrounds */
+body,
+main,
+.bg-slate-50:not(header):not(aside):not(button):not(input):not(span):not([style*="background"]) {
+  background-color: var(--theme-bg) !important;
+  color: var(--theme-text) !important;
+}
+
+/* 2. Card Surfaces, Header, Aside, Panels, Drawers, Modals */
+.bg-white:not([style*="background"]),
+aside,
+.bg-white\/90,
+.bg-white\/80,
+.dark\:bg-slate-900:not(button):not(a):not([style*="background"]),
+.dark\:bg-slate-950:not([style*="background"]) {
+  background-color: var(--theme-surface) !important;
+  color: var(--theme-text) !important;
+}
+
+/* 3. Subtle panels, sub-boxes, inactive tags, preview areas */
+.bg-slate-100:not(button):not(span):not([style*="background"]),
+.bg-slate-50\/50,
+.bg-slate-50\/70,
+.dark\:bg-slate-800:not(button):not([style*="background"]) {
+  background-color: var(--theme-surface-subtle) !important;
+  color: var(--theme-text) !important;
+}
+
+/* 4. Hover states on list items, table rows, secondary actions */
+.hover\:bg-slate-50:hover,
+.hover\:bg-slate-100:hover,
+.hover\:bg-slate-200\/60:hover,
+.dark\:hover\:bg-slate-800:hover {
+  background-color: var(--theme-surface-subtle) !important;
+}
+
+/* 5. All Borders & Dividers */
+.border-slate-200:not([style*="border"]),
+.border-slate-200\/90:not([style*="border"]),
+.border-slate-200\/80:not([style*="border"]),
+.border-slate-200\/60:not([style*="border"]),
+.border-slate-100:not([style*="border"]),
+.border-slate-300:not([style*="border"]),
+.border-slate-400:not([style*="border"]),
+.dark\:border-slate-700:not([style*="border"]),
+.dark\:border-slate-800:not([style*="border"]) {
+  border-color: var(--theme-border) !important;
+}
+
+.divide-slate-100 > * + *,
+.divide-slate-200 > * + * {
+  border-color: var(--theme-border) !important;
+}
+
+/* 6. Typography Hierarchy */
+.text-slate-900:not([style*="color"]),
+.text-slate-800:not([style*="color"]),
+.dark\:text-white:not([style*="color"]) {
+  color: var(--theme-text) !important;
+}
+
+.text-slate-700:not([style*="color"]),
+.text-slate-600:not([style*="color"]),
+.dark\:text-slate-200:not([style*="color"]),
+.dark\:text-slate-300:not([style*="color"]) {
+  color: var(--theme-text) !important;
+}
+
+.text-slate-500:not([style*="color"]),
+.text-slate-400:not([style*="color"]),
+.dark\:text-slate-400:not([style*="color"]),
+.dark\:text-slate-500:not([style*="color"]) {
+  color: var(--theme-text-muted) !important;
+}
+
+/* 7. Primary Action Buttons across all views (Restricted specifically to buttons) */
+button.bg-slate-900,
+button[type="submit"].bg-slate-900,
+a.bg-slate-900,
+.dark button.dark\:bg-white.bg-slate-900 {
+  background-color: var(--theme-accent) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+
+button.bg-slate-900:hover,
+button[type="submit"].bg-slate-900:hover,
+a.bg-slate-900:hover {
+  filter: brightness(1.15) !important;
+}
+
+button.bg-slate-900 *,
+button[type="submit"].bg-slate-900 *,
+a.bg-slate-900 *,
+.dark button.dark\:bg-white.bg-slate-900 * {
+  color: #ffffff !important;
+}
+
+/* 8. Form Controls (Inputs, Selects, Textareas) */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  background-color: var(--theme-surface) !important;
+  color: var(--theme-text) !important;
+  border-color: var(--theme-border) !important;
+}
+
+.dark input:not([type="checkbox"]):not([type="radio"]),
+.dark select,
+.dark textarea {
+  background-color: var(--theme-surface-subtle) !important;
+  color: var(--theme-text) !important;
+  border-color: var(--theme-border) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.focus\:border-slate-900:focus {
+  border-color: var(--theme-accent) !important;
+  outline: 1px solid var(--theme-accent) !important;
+  box-shadow: 0 0 0 2px var(--theme-accent-glow) !important;
+}
+
+/* Native checkboxes & radio inputs */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--theme-accent) !important;
+}
+
+/* 9. Badges & Status Pills (Protected from stomping color swatches) */
+span.bg-slate-100:not([style*="background"]),
+span.bg-slate-50:not([style*="background"]),
+span.dark\:bg-slate-800:not([style*="background"]) {
+  background-color: var(--theme-badge-bg) !important;
+  color: var(--theme-badge-text) !important;
+  border-color: var(--theme-border) !important;
+}
+
+/* 10. Sidebar Navigation - Active & Hover Items */
+aside button.bg-slate-100 {
+  background-color: var(--theme-surface-subtle) !important;
+  color: var(--theme-accent) !important;
+  border-left: 3px solid var(--theme-accent) !important;
+  border-color: var(--theme-border) !important;
+  border-left-color: var(--theme-accent) !important;
+  font-weight: 600 !important;
+}
+
+aside button.bg-slate-100 svg {
+  color: var(--theme-accent) !important;
+}
+
+/* 11. TabsBar Navigation - Active & Hover Tabs */
+header.bg-slate-50 {
+  background-color: var(--theme-bg) !important;
+  border-bottom-color: var(--theme-border) !important;
+}
+
+header button.bg-white,
+header button.dark\:bg-slate-900 {
+  background-color: var(--theme-surface) !important;
+  color: var(--theme-text) !important;
+  border-color: var(--theme-border) !important;
+  border-top: 2.5px solid var(--theme-accent) !important;
+}
+
+header button.bg-white svg,
+header button.dark\:bg-slate-900 svg {
+  color: var(--theme-accent) !important;
+}
+
+/* 12. Flat Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--theme-border);
+  border-radius: 0 !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-accent);
+}
+
+/* 13. Image Aspect Ratio Integrity & Non-Stretching Guard */
+img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Explicit aspect ratio & fitting rules */
+img.object-cover {
+  object-fit: cover !important;
+}
+
+img.object-contain {
+  object-fit: contain !important;
+}
+
+/* Prevent flex container items from stretching images vertically */
+.flex > img:not([class*="h-"]),
+.flex > div > img:not([class*="h-"]) {
+  align-self: center;
+}
+

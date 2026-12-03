@@ -1,0 +1,63 @@
+{
+  "timestamp": "2026-11-07T16:51:46.147Z",
+  "summary": {
+    "consoleErrors": 1,
+    "networkErrors": 0,
+    "bugs": 1,
+    "screenshots": 45
+  },
+  "consoleErrors": [
+    "[CONSOLE ERROR] Failed to load resource: the server responded with a status of 401 ()"
+  ],
+  "networkErrors": [],
+  "bugs": [
+    "NOTE: FloatingFlagSelector renders as pure CSS flags without detectable text"
+  ],
+  "screenshots": [
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/00-login-form.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/01-after-login.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/01-homepage.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/01-initial-load.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/01-login-page.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/01b-credentials-filled.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/01c-logged-in-dashboard.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/01c-logged-in.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/02-dashboard.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/02-rfq-modal-open.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/02b-dashboard-full.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/02b-dashboard-with-sidebar.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/03-azexbuy-icmal.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/03-rfq-form-filled.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/04-azexbuy-cms.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/04-rfq-form-complete.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/05-inbox.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/05-rfq-submitted.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/06-producer-modal-open.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/06-user-management.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/07-producer-form-filled.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/07-smtp-settings.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/08-producer-submitted.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/08-system-settings.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/09-seo-manager.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/10-media-library.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/11-localization.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/12-api-health.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/13-theme-modal-open.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/13b-theme-modal-closed.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/14-command-palette-open.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/15-collapse-failed.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/15-sidebar-collapsed.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/15b-sidebar-expanded.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/16-full-page-for-flag.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/17-backup-link-visible.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/18-mobile-375px.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/19-before-logout.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/19-logout-failed.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/19b-after-logout.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/20-session-timer.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/debug-click-before.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/debug-overlay-1-after-login.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/debug-overlay-2-after-click.png",
+    "/Users/ali_new/Desktop/AZEXBUY/admin/tests/screenshots/debug-sidebar.png"
+  ]
+}

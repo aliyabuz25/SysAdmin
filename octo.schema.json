@@ -1,0 +1,29 @@
+{
+  "siteName": "My Website",
+  "slug": "site",
+  "apiBase": "/api/site",
+  "locales": ["EN", "TR"],
+  "defaultLocale": "EN",
+  "sections": [
+    {
+      "key": "hero",
+      "label": "Hero",
+      "fields": [
+        { "key": "title", "type": "localized-text" },
+        { "key": "subtitle", "type": "localized-textarea" },
+        { "key": "ctaText", "type": "localized-text" },
+        { "key": "ctaUrl", "type": "url" },
+        { "key": "image", "type": "image" }
+      ]
+    },
+    {
+      "key": "footer",
+      "label": "Footer",
+      "fields": [
+        { "key": "description", "type": "localized-textarea" },
+        { "key": "rights", "type": "localized-text" },
+        { "key": "links", "type": "link-list" }
+      ]
+    }
+  ]
+}

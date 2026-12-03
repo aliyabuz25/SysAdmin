@@ -1,21 +1,13 @@
-# OctoAdmin V5
+# OctoAdmin
 
-Universal, security-hardened Admin Panel & CMS built with React, TypeScript, Express, and SQLite. Drop it into any website in one command.
+A self-hosted, security-hardened CMS and admin panel built with React, TypeScript, Express, and SQLite. Designed to drop into any web project with minimal configuration.
 
-![Version](https://img.shields.io/badge/version-5.0.0-0f3156)
-![Node](https://img.shields.io/badge/node-%3E%3D20-00b58d)
-![License](https://img.shields.io/badge/license-MIT-slate)
+## Overview
 
----
-
-## Core Capabilities
-
-- **Full-Site CMS** — Multi-language content, dynamic pages, navigation/footer links, catalogs, forms, media library, and SEO.
-- **Security Suite** — Helmet headers, brute-force lockout (5 attempts / 15 min), XSS sanitization, SQLi WAF guard, bcrypt, and JWT auth.
-- **Turnkey Storage** — Zero-config SQLite with automated backup/restore and optional Redis caching.
-- **AI-Ready** — Includes an AI playbook ([`docs/AI_INTEGRATION_GUIDE.md`](./docs/AI_INTEGRATION_GUIDE.md)) to turn any `site.zip` into a 100% CMS-managed site.
-
----
+- **Full-Site CMS** — Multi-language content, dynamic pages, navigation and footer links, catalogs, forms, media uploads, and SEO metadata.
+- **Security** — Helmet headers, brute-force lockout, recursive XSS sanitization, SQL injection WAF guard, bcrypt hashing, and JWT sessions (`src/middleware/security.ts`).
+- **Storage** — Standalone SQLite with automated backup/restore and optional Redis caching.
+- **AI Integration** — Standardized protocol in [`docs/AI_INTEGRATION_GUIDE.md`](./docs/AI_INTEGRATION_GUIDE.md) for wiring any frontend archive (`site.zip`) to the CMS.
 
 ## Quick Start
 
@@ -31,38 +23,33 @@ Integrate into an existing project:
 bash scripts/integrate.sh /path/to/your-website
 ```
 
-Docker:
+Run with Docker:
 
 ```bash
-docker build -t octoadmin-v5 .
-docker run -p 4320:4320 -v $(pwd)/data:/app/data octoadmin-v5
+docker build -t octoadmin .
+docker run -p 4320:4320 -v $(pwd)/data:/app/data octoadmin
 ```
 
----
-
-## Project Structure
+## Structure
 
 ```text
-OctoAdmin/
 ├── docs/
-│   └── AI_INTEGRATION_GUIDE.md   # AI auto-integration protocol
-├── migrations/                   # SQLite schema migrations
+│   └── AI_INTEGRATION_GUIDE.md
+├── migrations/
 ├── scripts/
-│   └── integrate.sh              # 1-command website integration script
+│   └── integrate.sh
 ├── src/
-│   ├── client/                   # React + Vite Admin UI
+│   ├── client/              # React + Vite admin UI
 │   ├── middleware/
-│   │   └── security.ts           # Helmet, XSS, SQLi WAF, Brute-Force
-│   ├── db.ts                     # SQLite persistence layer
-│   ├── jwt.ts                    # JWT session utilities
-│   ├── server.ts                 # Express API & static host
-│   └── sqlite-backup.ts          # Automated backup manager
+│   │   └── security.ts      # Helmet, XSS, SQLi WAF, brute-force guard
+│   ├── db.ts
+│   ├── jwt.ts
+│   ├── server.ts
+│   └── sqlite-backup.ts
 ├── Dockerfile
 ├── .env.example
 └── package.json
 ```
-
----
 
 ## License
 
